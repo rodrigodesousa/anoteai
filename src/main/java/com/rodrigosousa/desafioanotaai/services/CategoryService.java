@@ -5,6 +5,8 @@ import com.rodrigosousa.desafioanotaai.domain.category.CategoryDTO;
 import com.rodrigosousa.desafioanotaai.repositories.CategoryRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CategoryService {
 
@@ -18,5 +20,9 @@ public class CategoryService {
         Category newCategory = new Category(categoryData);
 
         return categoryRepository.save(newCategory);
+    }
+
+    public List<Category> getAll() {
+        return categoryRepository.findAll();
     }
 }

@@ -4,10 +4,9 @@ import com.rodrigosousa.desafioanotaai.domain.category.Category;
 import com.rodrigosousa.desafioanotaai.domain.category.CategoryDTO;
 import com.rodrigosousa.desafioanotaai.services.CategoryService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("api/categories")
@@ -23,5 +22,11 @@ public class CategoryController {
     public ResponseEntity<Category> insert(@RequestBody CategoryDTO categoryData){
         Category newCategory = categoryService.insert(categoryData);
         return ResponseEntity.ok().body(newCategory);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Category>> getAll(){
+        List<Category> categories = categoryService.getAll();
+        return ResponseEntity.ok().body(categories);
     }
 }
