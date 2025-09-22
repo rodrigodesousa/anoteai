@@ -2,6 +2,7 @@ package com.rodrigosousa.desafioanotaai.services;
 
 import com.rodrigosousa.desafioanotaai.domain.category.Category;
 import com.rodrigosousa.desafioanotaai.domain.category.CategoryDTO;
+import com.rodrigosousa.desafioanotaai.domain.category.exceptions.CategoryNotFoundException;
 import com.rodrigosousa.desafioanotaai.repositories.CategoryRepository;
 import org.springframework.stereotype.Service;
 
@@ -24,5 +25,16 @@ public class CategoryService {
 
     public List<Category> getAll() {
         return categoryRepository.findAll();
+    }
+
+    public Category update(String id, CategoryDTO categoryData) {
+
+        Category category = categoryRepository.findById(id)
+                                .orElseThrow(CategoryNotFoundException::new);
+
+        if(!categoryData.title().isEmpty()) category.setTitle(categoryData.title());
+        if(!categoryData.description().isEmpty()) category.setDescription(categoryData.description());
+
+        return categoryRepository.save(category);
     }
 }

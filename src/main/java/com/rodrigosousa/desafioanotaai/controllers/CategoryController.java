@@ -3,6 +3,7 @@ package com.rodrigosousa.desafioanotaai.controllers;
 import com.rodrigosousa.desafioanotaai.domain.category.Category;
 import com.rodrigosousa.desafioanotaai.domain.category.CategoryDTO;
 import com.rodrigosousa.desafioanotaai.services.CategoryService;
+import jakarta.websocket.server.PathParam;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,5 +29,11 @@ public class CategoryController {
     public ResponseEntity<List<Category>> getAll(){
         List<Category> categories = categoryService.getAll();
         return ResponseEntity.ok().body(categories);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Category> update(@PathParam("id") String id, @RequestBody CategoryDTO categoryDTO){
+        Category updatedCategory = categoryService.update(id, categoryDTO);
+        return ResponseEntity.ok().body(updatedCategory);
     }
 }
