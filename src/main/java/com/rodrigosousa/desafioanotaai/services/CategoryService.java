@@ -7,6 +7,7 @@ import com.rodrigosousa.desafioanotaai.repositories.CategoryRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryService {
@@ -42,5 +43,9 @@ public class CategoryService {
                 .orElseThrow(CategoryNotFoundException::new);
 
         categoryRepository.delete(category);
+    }
+
+    public Optional<Category> getById(String id) {
+        return categoryRepository.findById(id);
     }
 }
