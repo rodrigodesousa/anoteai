@@ -28,8 +28,9 @@ public class ProductService {
 
         Product newProduct = new Product(productData);
         newProduct.setCategory(category);
+        productRepository.save(newProduct);
 
-        return productRepository.save(newProduct);
+        return newProduct;
     }
 
     public List<Product> getAll() {
@@ -40,14 +41,17 @@ public class ProductService {
         Product product = productRepository.findById(id)
                 .orElseThrow(ProductNotFoundException::new);
 
-        categoryService.getById(productData.categoryId())
-                .ifPresent(product::setCategory);
+        if(productData.categoryId() != null){
+            categoryService.getById(productData.categoryId())
+                    .ifPresent(product::setCategory);
+        }
 
         if(!productData.title().isEmpty()) product.setTitle(productData.title());
         if(!productData.description().isEmpty()) product.setDescription(productData.description());
         if(productData.price() != null) product.setPrice(productData.price());
 
-        return productRepository.save(product);
+        productRepository.save(product);
+        return product;
     }
 
     public void delete(String id) {
