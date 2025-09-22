@@ -36,4 +36,10 @@ public class CategoryController {
         Category updatedCategory = categoryService.update(id, categoryDTO);
         return ResponseEntity.ok().body(updatedCategory);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Category> delete(@PathParam("id") String id){
+        categoryService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }

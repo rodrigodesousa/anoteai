@@ -28,7 +28,6 @@ public class CategoryService {
     }
 
     public Category update(String id, CategoryDTO categoryData) {
-
         Category category = categoryRepository.findById(id)
                                 .orElseThrow(CategoryNotFoundException::new);
 
@@ -36,5 +35,12 @@ public class CategoryService {
         if(!categoryData.description().isEmpty()) category.setDescription(categoryData.description());
 
         return categoryRepository.save(category);
+    }
+
+    public void delete(String id) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(CategoryNotFoundException::new);
+
+        categoryRepository.delete(category);
     }
 }
