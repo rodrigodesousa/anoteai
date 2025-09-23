@@ -32,9 +32,9 @@ public class ProductService {
                                     .orElseThrow(CategoryNotFoundException::new);
 
         Product newProduct = new Product(productData);
-        newProduct.setCategory(category);
+
         productRepository.save(newProduct);
-        this.snsService.publish(new MessageDTO(newProduct.getOwnerId()));
+        this.snsService.publish(new MessageDTO(newProduct.toString()));
 
         return newProduct;
     }
@@ -49,7 +49,8 @@ public class ProductService {
 
         if(productData.categoryId() != null){
             categoryService.getById(productData.categoryId())
-                    .ifPresent(product::setCategory);
+                    .orElseThrow(CategoryNotFoundException::new);
+            product.setCategory(productData.categoryId());
         }
 
         if(!productData.title().isEmpty()) product.setTitle(productData.title());
@@ -57,7 +58,7 @@ public class ProductService {
         if(productData.price() != null) product.setPrice(productData.price());
 
         productRepository.save(product);
-        this.snsService.publish(new MessageDTO(product.getOwnerId()));
+        this.snsService.publish(new MessageDTO(product.toString()));
 
         return product;
     }

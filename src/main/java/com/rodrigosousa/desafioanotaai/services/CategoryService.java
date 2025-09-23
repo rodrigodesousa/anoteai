@@ -4,6 +4,8 @@ import com.rodrigosousa.desafioanotaai.domain.category.Category;
 import com.rodrigosousa.desafioanotaai.domain.category.CategoryDTO;
 import com.rodrigosousa.desafioanotaai.domain.category.exceptions.CategoryNotFoundException;
 import com.rodrigosousa.desafioanotaai.repositories.CategoryRepository;
+import com.rodrigosousa.desafioanotaai.services.aws.AwsSnsService;
+import com.rodrigosousa.desafioanotaai.services.aws.MessageDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,14 +16,20 @@ public class CategoryService {
 
     private CategoryRepository categoryRepository;
 
-    public CategoryService(CategoryRepository categoryRepository) {
+    private final AwsSnsService snsService;
+
+    public CategoryService(CategoryRepository categoryRepository, AwsSnsService snsService) {
+        this.snsService = snsService;
         this.categoryRepository = categoryRepository;
     }
 
     public Category insert(CategoryDTO categoryData) {
         Category newCategory = new Category(categoryData);
 
-        return categoryRepository.save(newCategory);
+        categoryRepository.save(newCategory);
+        this.snsService.publish(new MessageDTO(newCategory.toString()));
+
+        return newCategory;
     }
 
     public List<Category> getAll() {
@@ -35,7 +43,10 @@ public class CategoryService {
         if(!categoryData.title().isEmpty()) category.setTitle(categoryData.title());
         if(!categoryData.description().isEmpty()) category.setDescription(categoryData.description());
 
-        return categoryRepository.save(category);
+        categoryRepository.save(category);
+        this.snsService.publish(new MessageDTO(category.toString()));
+
+        return  category;
     }
 
     public void delete(String id) {
