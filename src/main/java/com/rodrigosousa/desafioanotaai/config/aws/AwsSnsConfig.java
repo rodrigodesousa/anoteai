@@ -26,7 +26,7 @@ public class AwsSnsConfig {
                 .build();
     }
 
-    @Bean(name="catalogTopic")
+    @Bean(name = "catalogTopic")
     public Topic snsCatalogTopicBuilder(){
         return new Topic().withTopicArn(catalogTopicArn);
     }

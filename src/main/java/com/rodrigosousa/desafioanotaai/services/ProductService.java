@@ -6,6 +6,8 @@ import com.rodrigosousa.desafioanotaai.domain.product.Product;
 import com.rodrigosousa.desafioanotaai.domain.product.ProductDTO;
 import com.rodrigosousa.desafioanotaai.domain.product.exceptions.ProductNotFoundException;
 import com.rodrigosousa.desafioanotaai.repositories.ProductRepository;
+import com.rodrigosousa.desafioanotaai.services.aws.AwsSnsService;
+import com.rodrigosousa.desafioanotaai.services.aws.MessageDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,11 +15,14 @@ import java.util.List;
 @Service
 public class ProductService {
 
-    private CategoryService categoryService;
+    private final CategoryService categoryService;
 
-    private ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
-    public ProductService(ProductRepository productRepository, CategoryService categoryService) {
+    private final AwsSnsService snsService;
+
+    public ProductService(ProductRepository productRepository, CategoryService categoryService, AwsSnsService snsService) {
+        this.snsService = snsService;
         this.productRepository = productRepository;
         this.categoryService = categoryService;
     }
@@ -29,6 +34,7 @@ public class ProductService {
         Product newProduct = new Product(productData);
         newProduct.setCategory(category);
         productRepository.save(newProduct);
+        this.snsService.publish(new MessageDTO(newProduct.getOwnerId()));
 
         return newProduct;
     }
@@ -51,6 +57,8 @@ public class ProductService {
         if(productData.price() != null) product.setPrice(productData.price());
 
         productRepository.save(product);
+        this.snsService.publish(new MessageDTO(product.getOwnerId()));
+
         return product;
     }
 
